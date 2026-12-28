@@ -16,7 +16,7 @@ body{margin:0;font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--tinta);ba
 header{background:var(--crema);padding:28px 0 0;overflow:hidden}
 header .marca{height:52px;margin-left:-8px;display:block}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:56px 0 18px;max-width:17em;text-wrap:balance}
-header p{font-size:19px;color:var(--suave);max-width:36em;margin:0 0 44px}
+header p{font-size:19px;color:var(--suave);max-width:36em;margin:0 0 28px}
 .captura{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--linea),0 18px 44px -22px rgba(12,74,62,.38)}
 header .captura{border-radius:12px 12px 0 0;box-shadow:0 0 0 1px var(--linea),0 -6px 50px -18px rgba(12,74,62,.35)}
 section{padding:76px 0}
@@ -35,6 +35,11 @@ section>.c>p{color:var(--suave);max-width:40em;margin:0 0 34px}
 .pasos b{display:block;color:var(--crema);font-size:18px;margin-bottom:4px}
 .datos{border-top:1px solid var(--linea)}
 .datos ul{margin:0;padding-left:20px;max-width:44em}.datos li{margin-bottom:10px}
+header .boton{margin:0 0 48px}
+.boton{display:inline-block;background:var(--verde);color:var(--crema);font-weight:600;text-decoration:none;border-radius:10px;padding:13px 22px}
+.boton:hover{background:#0f5b4c}.boton:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.contacto{background:var(--crema)}.contacto>.c>p{margin-bottom:26px}
+.contacto .directo{margin:18px 0 0;font-size:16px}.contacto .directo a{color:var(--verde);font-weight:600}
 footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;color:var(--suave)}
 @media(max-width:760px){section{padding:52px 0}h1{margin-top:38px}.dos,.pasos{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -44,6 +49,7 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
   <img class="marca" src="img/inmovables.svg" alt="Inmovables">
   <h1>El sistema de gestión para inmobiliarias argentinas</h1>
   <p>El portal donde la inmobiliaria muestra sus propiedades y el panel donde trabaja todos los días: fichas, consultas, visitas, contratos y alquileres.</p>
+  <a class="boton" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Pedí una demostración</a>
   <img class="captura" src="img/ficha.webp" width="2017" height="1275" alt="La ficha de una casa en el panel, con sus datos, precio y estado">
 </div></header>
 
@@ -84,6 +90,13 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
     <li>Los datos de una inmobiliaria no se mezclan con los de otra.</li>
     <li>Las primeras pruebas se hacen con usuarios de prueba, sin avisos reales.</li>
   </ul>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="c">
+  <h2>¿Querés verlo con tus propiedades?</h2>
+  <p>Escribinos y coordinamos una demostración. Contanos cuántas propiedades y alquileres manejan.</p>
+  <a class="boton" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Pedí una demostración</a>
+  <p class="directo">O escribí a <a href="mailto:contacto@inmovables.com">contacto@inmovables.com</a></p>
 </div></section>
 
 <footer><div class="c">Las propiedades, las personas y las fotos de esta página son de ejemplo. Inmovables es un sistema independiente y no pertenece a Mercado Libre.</div></footer>
