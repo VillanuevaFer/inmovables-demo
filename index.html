@@ -49,7 +49,12 @@ header .boton{margin:0 0 48px}
 .boton{display:inline-block;background:var(--verde);color:var(--crema);font-weight:600;text-decoration:none;border-radius:10px;padding:13px 22px}
 .boton:hover{background:#0f5b4c}.boton:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .contacto{background:var(--crema)}.contacto>.c>p{margin-bottom:26px}
-.contacto .directo{margin:18px 0 0;font-size:16px}.contacto .directo a{color:var(--verde);font-weight:600}
+.contacto .correo{font-size:clamp(21px,3vw,27px);font-weight:600;letter-spacing:-.015em;color:var(--verde);margin:0 0 20px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.claro{font:inherit;font-weight:600;background:transparent;color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde);border:0;cursor:pointer;min-width:12.2em}.claro:hover{background:#fff}
+/* El programa de correo se abre sólo en el celular, que siempre tiene uno: en la computadora muchos no lo configuraron. */
+.celular{display:none}@media(hover:none) and (pointer:coarse){.celular{display:inline-block}.compu{display:none}}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:56px;align-items:center}
 .fila+.fila{margin-top:84px}.fila p{color:var(--suave);margin:0 0 16px}
 .fila ul{margin:0;padding-left:19px}.fila li{margin-bottom:8px}
@@ -67,7 +72,7 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
   <img class="marca" src="img/inmovables.svg" alt="Inmovables">
   <h1>Tu inmobiliaria, en un solo sistema</h1>
   <p>El sitio donde mostrás las propiedades y el panel donde administrás los alquileres, las cajas y las liquidaciones.</p>
-  <a class="boton" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Pedí una demostración</a>
+  <a class="boton" href="#contacto">Pedí una demostración</a>
   <img class="captura" src="img/v-portal.webp" width="1600" height="952" alt="Portada del sitio de una inmobiliaria, con el buscador de propiedades sobre una foto de un lago">
 </div></header>
 
@@ -130,10 +135,22 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
 <section class="contacto" id="contacto"><div class="c">
   <h2>¿Querés verlo con tus propiedades?</h2>
   <p>Escribinos y coordinamos una demostración. Contanos cuántas propiedades y alquileres manejan.</p>
-  <a class="boton" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Pedí una demostración</a>
-  <p class="directo">O escribí a <a href="mailto:contacto@inmovables.com">contacto@inmovables.com</a></p>
+  <p class="correo">contacto@inmovables.com</p>
+  <div class="botones">
+    <a class="boton celular" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Escribir un correo</a>
+    <a class="boton compu" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto@inmovables.com&amp;su=Quiero%20conocer%20Inmovables" target="_blank" rel="noopener">Escribir desde Gmail</a>
+    <button class="boton claro" type="button" id="copiar">Copiar la dirección</button>
+  </div>
 </div></section>
 
 <footer><div class="c">Las propiedades, las personas y las fotos de esta página son de ejemplo. <a href="mercado-libre.html">Conexión con Mercado Libre</a></div></footer>
+<script>
+const copiar = document.getElementById('copiar')
+copiar.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('contacto@inmovables.com'); copiar.textContent = 'Dirección copiada' }
+  catch { getSelection().selectAllChildren(document.querySelector('.correo')); copiar.textContent = 'Copiala con Ctrl + C' }
+  setTimeout(() => { copiar.textContent = 'Copiar la dirección' }, 2500)
+})
+</script>
 </body>
 </html>
