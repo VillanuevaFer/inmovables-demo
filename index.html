@@ -49,11 +49,13 @@ header .boton{margin:0 0 48px}
 .boton{display:inline-block;background:var(--verde);color:var(--crema);font-weight:600;text-decoration:none;border-radius:10px;padding:13px 22px}
 .boton:hover{background:#0f5b4c}.boton:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .contacto{background:var(--crema)}.contacto>.c>p{margin-bottom:26px}
-.contacto .correo{font-size:clamp(21px,3vw,27px);font-weight:600;letter-spacing:-.015em;color:var(--verde);margin:0 0 20px}
-.botones{display:flex;flex-wrap:wrap;gap:12px}
-.claro{font:inherit;font-weight:600;background:transparent;color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde);border:0;cursor:pointer;min-width:12.2em}.claro:hover{background:#fff}
-/* El programa de correo se abre sólo en el celular, que siempre tiene uno: en la computadora muchos no lo configuraron. */
-.celular{display:none}@media(hover:none) and (pointer:coarse){.celular{display:inline-block}.compu{display:none}}
+#pedido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:680px}#pedido .ancho{grid-column:1/-1}
+#pedido label{display:block;font-size:15px;font-weight:600}
+#pedido input,#pedido textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:400;color:var(--tinta);background:#fff;border:1px solid #8a9993;border-radius:9px;padding:11px 13px;resize:vertical}
+#pedido input:focus,#pedido textarea:focus{outline:3px solid var(--sol);outline-offset:1px;border-color:var(--verde)}#pedido [aria-invalid=true]{border-color:#b3261e}
+#pedido ::placeholder{color:#66756f}#pedido button{font:inherit;font-weight:600;border:0;cursor:pointer}#pedido button:disabled{opacity:.6;cursor:default}
+.error{color:#b3261e;font-weight:600;font-size:15px;margin:0 0 14px}.error:empty{display:none}.nota{font-size:14px;color:var(--suave);margin:16px 0 0}
+.trampa{position:absolute;left:-9999px}#listo{outline:0;border-left:4px solid var(--sol);padding:4px 0 4px 18px}#listo p{margin:0;color:var(--suave)}
 html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:56px;align-items:center}
 .fila+.fila{margin-top:84px}.fila p{color:var(--suave);margin:0 0 16px}
@@ -64,7 +66,9 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .mas h3{border-top:2px solid var(--sol);padding-top:14px}
 footer a{color:inherit}
 footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;color:var(--suave)}
+@media(max-width:560px){#pedido{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.fila{gap:26px}.fila+.fila{margin-top:60px}section{padding:52px 0}h1{margin-top:38px}.dos,.pasos,.fila,.mas{grid-template-columns:minmax(0,1fr)}}
+form[hidden],#listo[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -134,22 +138,54 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
 
 <section class="contacto" id="contacto"><div class="c">
   <h2>¿Querés verlo con tus propiedades?</h2>
-  <p>Escribinos y coordinamos una demostración. Contanos cuántas propiedades y alquileres manejan.</p>
-  <p class="correo">contacto@inmovables.com</p>
-  <div class="botones">
-    <a class="boton celular" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Escribir un correo</a>
-    <a class="boton compu" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto@inmovables.com&amp;su=Quiero%20conocer%20Inmovables" target="_blank" rel="noopener">Escribir desde Gmail</a>
-    <button class="boton claro" type="button" id="copiar">Copiar la dirección</button>
-  </div>
+  <p>Dejanos tus datos y coordinamos una demostración.</p>
+  <form id="pedido" novalidate>
+    <label>Nombre<input name="nombre" autocomplete="name" maxlength="120" required></label>
+    <label>Inmobiliaria<input name="inmobiliaria" autocomplete="organization" maxlength="160"></label>
+    <label>Correo<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+    <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" maxlength="40" placeholder="Con la característica"></label>
+    <label class="ancho">Mensaje<textarea name="mensaje" rows="4" maxlength="2000" placeholder="Por ejemplo, cuántas propiedades y alquileres manejan"></textarea></label>
+    <div class="trampa" aria-hidden="true"><label>Sitio web<input name="sitioWeb" tabindex="-1" autocomplete="off"></label></div>
+    <div class="ancho"><p class="error" id="error" role="alert"></p>
+      <button class="boton" type="submit">Pedir la demostración</button>
+      <p class="nota">Usamos estos datos sólo para responderte. También podés escribir a <b>contacto@inmovables.com</b></p></div>
+  </form>
+  <div id="listo" tabindex="-1" hidden><h3>Recibimos tu pedido</h3><p>Te vamos a responder para coordinar la demostración.</p></div>
 </div></section>
 
 <footer><div class="c">Las propiedades, las personas y las fotos de esta página son de ejemplo. <a href="mercado-libre.html">Conexión con Mercado Libre</a></div></footer>
 <script>
-const copiar = document.getElementById('copiar')
-copiar.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('contacto@inmovables.com'); copiar.textContent = 'Dirección copiada' }
-  catch { getSelection().selectAllChildren(document.querySelector('.correo')); copiar.textContent = 'Copiala con Ctrl + C' }
-  setTimeout(() => { copiar.textContent = 'Copiar la dirección' }, 2500)
+// El formulario lo recibe el sistema (plataforma/DemostracionController, repo inmovables) y le llega por correo a contacto@.
+const API = 'https://plataforma.inmovables.com/api/public/demostracion'
+const form = document.getElementById('pedido'), error = document.getElementById('error'), boton = form.querySelector('button')
+const espera = (ms) => new Promise((r) => setTimeout(r, ms))
+// Contra robots: cuándo se empezó a completar, firmado por el servidor. Vence a las 24 horas y vale desde los 3 segundos.
+let firma = null
+const pedirFirma = () => { firma = fetch(API + '/firma').then((r) => r.ok ? r.json() : null).then((r) => r && { valor: r.firma, desde: Date.now() }).catch(() => null) }
+form.addEventListener('focusin', () => { if (!firma) pedirFirma() })
+const marcar = (campo, texto) => { error.textContent = texto; if (campo) { form[campo].setAttribute('aria-invalid', 'true'); form[campo].focus() } }
+form.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  error.textContent = ''
+  form.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'))
+  const datos = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]))
+  if (!datos.nombre) return marcar('nombre', 'Escribí tu nombre')
+  if (!datos.email && !datos.telefono) return marcar('email', 'Dejanos un correo o un teléfono para poder responderte')
+  if (datos.email && !form.email.checkValidity()) return marcar('email', 'Revisá el correo: parece incompleto')
+  boton.disabled = true; boton.textContent = 'Enviando…'
+  try {
+    let f = await firma
+    if (!f || Date.now() - f.desde > 20 * 3600e3) { pedirFirma(); f = await firma }
+    if (!f) throw 0
+    await espera(Math.max(0, 3500 - (Date.now() - f.desde)))
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...datos, firma: f.valor }) })
+    if (r.ok) { form.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus(); return }
+    const campos = (await r.json().catch(() => ({}))).errores ?? {}
+    if (r.status === 400 && campos.telefono) marcar('telefono', 'Revisá el teléfono: falta la característica o tiene dígitos de más')
+    else if (r.status === 400 && campos.email) marcar('email', 'Revisá el correo: parece incompleto')
+    else throw 0
+  } catch { firma = null; marcar(null, 'No pudimos enviarlo. Probá de nuevo en unos minutos o escribinos a contacto@inmovables.com') }
+  finally { boton.disabled = false; boton.textContent = 'Pedir la demostración' }
 })
 </script>
 </body>
