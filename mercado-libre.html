@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inmovables · Sistema de gestión para inmobiliarias</title>
-<meta name="description" content="Portal de propiedades, consultas y administración de alquileres para inmobiliarias argentinas, con publicación en Mercado Libre en desarrollo.">
+<meta name="description" content="Portal de propiedades, consultas y administración de alquileres para inmobiliarias argentinas, con publicación en Mercado Libre desde la misma ficha.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="img/icono.svg">
 <style>
@@ -25,7 +25,6 @@ h3{font-size:19px;letter-spacing:-.01em;margin:0 0 6px}
 section>.c>p{color:var(--suave);max-width:40em;margin:0 0 34px}
 .ml{background:var(--verde);color:var(--crema)}
 .ml section>.c>p,.ml p{color:#c8d8d1}
-.estado{display:inline-block;background:var(--sol);color:#2c1c00;font-size:14px;font-weight:600;border-radius:6px;padding:3px 10px;margin-bottom:18px}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 36px}
 .dos>div{display:flex;flex-direction:column}.dos .captura{margin-top:auto}
 .dos p{margin:0 0 16px;font-size:16px;color:var(--suave)}
@@ -53,7 +52,6 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
 </div></header>
 
 <div class="ml"><section><div class="c">
-  <span class="estado">En desarrollo</span>
   <h2>La misma ficha, publicada en Mercado Libre</h2>
   <p>La inmobiliaria carga la propiedad una sola vez. Inmovables arma el aviso con esos datos y revisa que esté completo antes de publicarlo.</p>
   <div class="dos">
@@ -62,15 +60,15 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
     <div><h3>Las que ya están listas</h3><p>Con todos los datos, las fotos y la ubicación.</p>
       <img class="captura" src="img/ml.webp" width="1410" height="860" loading="lazy" alt="Lista de propiedades listas para publicar"></div>
   </div>
-  <ul class="pasos" aria-label="Lo que va a hacer">
-    <li><b>Publicar</b>Elegir qué propiedades se publican, desde el panel.</li>
-    <li><b>Mantener al día</b>Actualizar el precio, las fotos y el texto, y pausar o cerrar el aviso cuando cambia el estado.</li>
-    <li><b>Responder</b>Recibir en el panel las preguntas y los interesados de cada aviso.</li>
+  <ul class="pasos" aria-label="Lo que hace">
+    <li><b>Publicar</b>Elegís qué propiedades se publican, desde el panel.</li>
+    <li><b>Mantener al día</b>Si cambian el precio, las fotos o el texto, el aviso se actualiza. Si cambia el estado, se pausa o se cierra.</li>
+    <li><b>Controlar</b>Ves cómo está cada aviso y qué le falta. Las preguntas se responden en Mercado Libre.</li>
   </ul>
 </div></section></div>
 
 <section><div class="c">
-  <h2>Lo que ya funciona</h2>
+  <h2>El resto del sistema</h2>
   <p>El portal público y el panel de la inmobiliaria, con los datos de una inmobiliaria de ejemplo.</p>
   <div class="dos">
     <div><h3>Portal de propiedades</h3><p>Búsqueda, fotos, mapa y consultas, con la marca de cada inmobiliaria.</p>
@@ -81,13 +79,12 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
 </div></section>
 
 <section class="datos"><div class="c">
-  <h2>Cómo va a usar la cuenta de Mercado Libre</h2>
+  <h2>Cómo usa la cuenta de Mercado Libre</h2>
   <p>Con la API oficial, y sólo para los avisos de inmuebles de quien la autoriza.</p>
   <ul>
     <li>Cada inmobiliaria conecta su propia cuenta desde la página de autorización de Mercado Libre. Inmovables no pide ni ve su contraseña.</li>
     <li>El permiso se puede quitar cuando se quiera, desde la cuenta de Mercado Libre.</li>
     <li>Los datos de una inmobiliaria no se mezclan con los de otra.</li>
-    <li>Las primeras pruebas se hacen con usuarios de prueba, sin avisos reales.</li>
   </ul>
 </div></section>
 
