@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inmovables · Sistema de gestión para inmobiliarias</title>
-<meta name="description" content="Portal de propiedades, consultas y administración de alquileres para inmobiliarias argentinas, con publicación en Mercado Libre en desarrollo.">
-<meta name="robots" content="noindex">
+<meta name="description" content="El sitio de tu inmobiliaria, los alquileres, las cajas y las liquidaciones, en un solo sistema. Pedí una demostración.">
+<link rel="canonical" href="https://inmovables.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Inmovables">
+<meta property="og:url" content="https://inmovables.com/">
+<meta property="og:title" content="Tu inmobiliaria, en un solo sistema">
+<meta property="og:description" content="El sitio donde mostrás las propiedades y el panel donde administrás los alquileres, las cajas y las liquidaciones.">
+<meta property="og:image" content="https://inmovables.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="img/icono.svg">
 <style>
 @font-face{font-family:Inter;src:url(img/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -40,56 +50,81 @@ header .boton{margin:0 0 48px}
 .boton:hover{background:#0f5b4c}.boton:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .contacto{background:var(--crema)}.contacto>.c>p{margin-bottom:26px}
 .contacto .directo{margin:18px 0 0;font-size:16px}.contacto .directo a{color:var(--verde);font-weight:600}
+.fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:56px;align-items:center}
+.fila+.fila{margin-top:84px}.fila p{color:var(--suave);margin:0 0 16px}
+.fila ul{margin:0;padding-left:19px}.fila li{margin-bottom:8px}
+.ml .fila p,.ml .fila li{color:#c8d8d1}
+.mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px;margin-top:36px}
+.mas p{margin:0;font-size:16px;color:var(--suave)}
+.mas h3{border-top:2px solid var(--sol);padding-top:14px}
+footer a{color:inherit}
 footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;color:var(--suave)}
-@media(max-width:760px){section{padding:52px 0}h1{margin-top:38px}.dos,.pasos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.fila{gap:26px}.fila+.fila{margin-top:60px}section{padding:52px 0}h1{margin-top:38px}.dos,.pasos,.fila,.mas{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="c">
   <img class="marca" src="img/inmovables.svg" alt="Inmovables">
-  <h1>El sistema de gestión para inmobiliarias argentinas</h1>
-  <p>El portal donde la inmobiliaria muestra sus propiedades y el panel donde trabaja todos los días: fichas, consultas, visitas, contratos y alquileres.</p>
+  <h1>Tu inmobiliaria, en un solo sistema</h1>
+  <p>El sitio donde mostrás las propiedades y el panel donde administrás los alquileres, las cajas y las liquidaciones.</p>
   <a class="boton" href="mailto:contacto@inmovables.com?subject=Quiero%20conocer%20Inmovables">Pedí una demostración</a>
-  <img class="captura" src="img/ficha.webp" width="2017" height="1275" alt="La ficha de una casa en el panel, con sus datos, precio y estado">
+  <img class="captura" src="img/v-portal.webp" width="1600" height="952" alt="Portada del sitio de una inmobiliaria, con el buscador de propiedades sobre una foto de un lago">
 </div></header>
 
-<div class="ml"><section><div class="c">
-  <span class="estado">En desarrollo</span>
-  <h2>La misma ficha, publicada en Mercado Libre</h2>
-  <p>La inmobiliaria carga la propiedad una sola vez. Inmovables arma el aviso con esos datos y revisa que esté completo antes de publicarlo.</p>
-  <div class="dos">
-    <div><h3>Qué le falta a cada una</h3><p>Compara la ficha con los datos que pide la categoría.</p>
-      <img class="captura" src="img/mlfalta.webp" width="1410" height="860" loading="lazy" alt="Lista de propiedades con el dato que falta en cada una"></div>
-    <div><h3>Las que ya están listas</h3><p>Con todos los datos, las fotos y la ubicación.</p>
-      <img class="captura" src="img/ml.webp" width="1410" height="860" loading="lazy" alt="Lista de propiedades listas para publicar"></div>
+<section><div class="c">
+  <div class="fila">
+    <div><h2>Los alquileres, sin planillas</h2>
+      <p>Cargás el contrato una vez y el sistema arma las cuotas.</p>
+      <ul>
+        <li>Los aumentos por ICL, IPC o porcentaje se calculan solos.</li>
+        <li>Se puede cobrar una parte en efectivo y otra por transferencia, con un solo recibo.</li>
+        <li>Los punitorios se calculan según los días de atraso.</li>
+      </ul></div>
+    <img class="captura" src="img/v-contrato.webp" width="1600" height="1128" loading="lazy" alt="Un contrato de alquiler con sus datos y la lista de cuotas pagadas y vencidas">
   </div>
-  <ul class="pasos" aria-label="Lo que va a hacer">
-    <li><b>Publicar</b>Elegir qué propiedades se publican, desde el panel.</li>
-    <li><b>Mantener al día</b>Actualizar el precio, las fotos y el texto, y pausar o cerrar el aviso cuando cambia el estado.</li>
-    <li><b>Responder</b>Recibir en el panel las preguntas y los interesados de cada aviso.</li>
-  </ul>
+</div></section>
+
+<div class="ml"><section><div class="c">
+  <div class="fila">
+    <div><h2>Sabés dónde está cada peso</h2>
+      <p>Cajas en pesos y en dólares, con lo que entró, lo que salió y quién lo cargó.</p>
+      <ul>
+        <li>Lo que cobrás en efectivo de un alquiler entra solo en la caja.</li>
+        <li>Cada propietario tiene su liquidación, con la comisión y los gastos descontados.</li>
+        <li>Al cerrar la caja, ves si falta o sobra.</li>
+      </ul></div>
+    <img class="captura" src="img/v-cajas.webp" width="1600" height="890" loading="lazy" alt="Las cajas de la inmobiliaria con su saldo y los últimos movimientos">
+  </div>
 </div></section></div>
 
 <section><div class="c">
-  <h2>Lo que ya funciona</h2>
-  <p>El portal público y el panel de la inmobiliaria, con los datos de una inmobiliaria de ejemplo.</p>
-  <div class="dos">
-    <div><h3>Portal de propiedades</h3><p>Búsqueda, fotos, mapa y consultas, con la marca de cada inmobiliaria.</p>
-      <img class="captura" src="img/detalle.webp" width="2017" height="1275" loading="lazy" alt="La página pública de una casa en venta"></div>
-    <div><h3>Todas las propiedades</h3><p>Precio, estado, contrato y si está publicada, en una sola lista.</p>
-      <img class="captura" src="img/propiedades.webp" width="1600" height="1011" loading="lazy" alt="Lista de propiedades con su precio y estado"></div>
+  <div class="fila">
+    <div><h2>Un sitio con tu marca</h2>
+      <p>Con tu logo, tus colores y tu dominio. Lo que cargás en el panel aparece en el sitio.</p>
+      <ul>
+        <li>Los interesados pueden dibujar en el mapa la zona donde buscan.</li>
+        <li>Pueden pedir que les avises cuando entre algo parecido.</li>
+        <li>Las consultas llegan al panel, con la propiedad que miraron.</li>
+      </ul></div>
+    <img class="captura" src="img/v-listado.webp" width="1600" height="893" loading="lazy" alt="Lista de propiedades en venta con fotos, precios y filtros">
+  </div>
+  <div class="fila">
+    <div><h2>Casas que se recorren en 3D</h2>
+      <p>A partir del plano se arma una maqueta de la casa. Quien la mira puede girarla, ver las medidas y abrir las fotos de cada ambiente.</p></div>
+    <img class="captura" src="img/v-3d.webp" width="1600" height="852" loading="lazy" alt="Maqueta 3D de una casa de dos plantas, con el nombre de cada ambiente y sus medidas">
   </div>
 </div></section>
 
 <section class="datos"><div class="c">
-  <h2>Cómo va a usar la cuenta de Mercado Libre</h2>
-  <p>Con la API oficial, y sólo para los avisos de inmuebles de quien la autoriza.</p>
-  <ul>
-    <li>Cada inmobiliaria conecta su propia cuenta desde la página de autorización de Mercado Libre. Inmovables no pide ni ve su contraseña.</li>
-    <li>El permiso se puede quitar cuando se quiera, desde la cuenta de Mercado Libre.</li>
-    <li>Los datos de una inmobiliaria no se mezclan con los de otra.</li>
-    <li>Las primeras pruebas se hacen con usuarios de prueba, sin avisos reales.</li>
-  </ul>
+  <h2>También incluye</h2>
+  <div class="mas">
+    <div><h3>Reclamos</h3><p>Cada arreglo queda anotado: qué pasó, quién lo paga y cómo sigue.</p></div>
+    <div><h3>Actas de entrada y salida</h3><p>El inquilino la completa desde su celular, con fotos de cada ambiente.</p></div>
+    <div><h3>Comprobantes</h3><p>Los del alquiler y los servicios, ordenados por mes, para ver cuáles faltan.</p></div>
+    <div><h3>Consultas y visitas</h3><p>Quién preguntó, por qué propiedad y cuándo la va a ver.</p></div>
+    <div><h3>Carteles con QR</h3><p>Quien pasa por la puerta escanea el cartel y ve la ficha.</p></div>
+    <div><h3>Permisos por persona</h3><p>Vos elegís quién ve las cajas, quién cobra y quién publica.</p></div>
+  </div>
 </div></section>
 
 <section class="contacto" id="contacto"><div class="c">
@@ -99,6 +134,6 @@ footer{border-top:1px solid var(--linea);padding:26px 0 44px;font-size:14px;colo
   <p class="directo">O escribí a <a href="mailto:contacto@inmovables.com">contacto@inmovables.com</a></p>
 </div></section>
 
-<footer><div class="c">Las propiedades, las personas y las fotos de esta página son de ejemplo. Inmovables es un sistema independiente y no pertenece a Mercado Libre.</div></footer>
+<footer><div class="c">Las propiedades, las personas y las fotos de esta página son de ejemplo. <a href="mercado-libre.html">Conexión con Mercado Libre</a></div></footer>
 </body>
 </html>
